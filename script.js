@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 document.addEventListener('DOMContentLoaded', function() {
     const groups = document.querySelectorAll('.specialization-group');
+    const smallScreen = window.matchMedia('(max-width: 1024px)');
     const sectionIds = {
         'exhibition-projects': 'exhibition-design',
         'art-production-projects': 'art-production',
@@ -108,7 +109,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         group.addEventListener('pointerleave', function() {
-            closeGroup(group);
+            if (!smallScreen.matches) {
+                closeGroup(group);
+            }
         });
 
         group.addEventListener('focusout', function(event) {
@@ -128,6 +131,15 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    document.addEventListener('click', function(event) {
+        if (!smallScreen.matches) return;
+        if (Array.from(groups).some(group => group.contains(event.target))) return;
+        groups.forEach(closeGroup);
+        if (Object.values(sectionIds).includes(window.location.hash.slice(1))) {
+            updateSectionAddress('');
+        }
+    });
+
     showSectionFromAddress();
     window.addEventListener('popstate', showSectionFromAddress);
 
@@ -141,6 +153,7 @@ document.addEventListener('DOMContentLoaded', function() {
 document.addEventListener('DOMContentLoaded', function() {
     const bioToggle = document.getElementById('bioToggle');
     const bioPanel = document.getElementById('bioPanel');
+    const smallScreen = window.matchMedia('(max-width: 1024px)');
 
     if (!bioToggle || !bioPanel) return;
 
@@ -180,7 +193,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function scheduleBiographyClose() {
-        closeTimer = window.setTimeout(closeBiography, 150);
+        if (!smallScreen.matches) {
+            closeTimer = window.setTimeout(closeBiography, 150);
+        }
     }
 
     bioToggle.addEventListener('click', function() {
