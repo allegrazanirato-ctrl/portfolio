@@ -181,7 +181,7 @@
         });
         gallery.before(description);
     }
-    document.title = `${project.title} | Allegra Zanirato / Art production, Exhibition Design; Interiors`;
+    document.title = `${project.title} | Allegra Zanirato / Art Production, Exhibition Design, Interiors`;
     back.href = `index.html#project-${projectKey}`;
     gallery.setAttribute('aria-label', `${project.title} project images`);
     if (projectKey === 'culture-industry') {
