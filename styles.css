@@ -95,8 +95,7 @@ body {
     font-weight: 300;
     color: var(--text-color);
     line-height: 1.6;
-    background: #e7e7e7 url('00_BACKGROUND/test%206.png') center / cover no-repeat;
-    background-attachment: fixed;
+    background: var(--light-bg);
     overflow-x: hidden;
     min-height: 100vh;
     width: 100%;
